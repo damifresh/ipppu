@@ -66,8 +66,8 @@ public netlist, independent of IPPU's servers.
   `circuit/NETLIST.md`.
 
 ## Access link
-- Local demo (runs with zero dependencies): `http://127.0.0.1:5173` via
-  `npm run dev`.
+- Public demo: **[NEEDS USER — expected on Vercel, e.g. `ipppu-demo.vercel.app`]**
+- Local demo (zero dependencies): `http://127.0.0.1:5173` via `npm run dev`.
 - Reproducible evidence: `EVIDENCE.md` (`npm run check` → exit 0, evidence pin
   `6811d7cc5b18323b4121df89d8d158df4a44962a38d0276519822341bccce697`).
 - Public `tape://` gallery: **[NEEDS USER — not published yet]**

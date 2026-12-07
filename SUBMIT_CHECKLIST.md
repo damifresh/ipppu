@@ -78,6 +78,7 @@ Paste these extras into any "notes" field:
 - Fixture root `f3e87b03e2a5c4c50589cbaf514b47ed7fd195fa2c54e83221587e2740862093`,
   digest `0xf3e8`, tampered digest `0x1dd5` (rejected).
 - No dependencies: Node ≥ 22 is the only requirement; nothing is uploaded.
+- Public demo (Vercel): **[fill after deploy — section 4]**
 
 ---
 
@@ -107,9 +108,26 @@ new root hash to your form's evidence notes.
 #   (cd frontend && vercel --prod)               # deploys frontend/ live
 #   vercel domain add your-project.vercel.app
 
+````
+
+After the deploy, **before step 5**:
+
+- Open the live URL. It must render the IPPU header (badges
+  `112 NAND · 1 LATCH`), and a dropped file must seal (Web Crypto needs
+  `https://` — Vercel provides that automatically).
+- Replace every `[NEEDS USER — access link]` placeholder in `SUBMISSION.md`
+  and in this file's section 2 with the live URL.
+- Re-record the video against the live URL if time allows (stronger than
+  `127.0.0.1` for judges); otherwise record locally — both are fine.
+- Commit the final link edits (so the repo and the form agree):
+
+```bash
+git add -A && git commit -m "deploy: add public Vercel URL" && git push
+```
+
 ---
 
-## 4. Submit (last 10 min)
+## 5. Submit (last 10 min)
 
 1. Open the form link, fill every required field from `SUBMISSION.md`.
 2. Paste the video link and repo link.
