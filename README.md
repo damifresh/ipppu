@@ -73,8 +73,8 @@ ipppu/
   package.json               scripts only — zero dependencies
   circuit/NETLIST.md         netlist spec, gate counts, truth table
   fixtures/
-    sample_64mb.mp4          64 MB test asset (random bytes + MP4 header)
-    manifest-*.json          generated DeWEB manifests
+    manifest-*.json          generated DeWEB manifests (also git-ignored)
+    (sample_64mb.mp4 — generate locally with `npm run fixture`; git-ignored)
   scripts/
     e2e.js                   dry-run: seal → verify → tamper, prints evidence pin
     parity.js                browser chunker ↔ CLI chunker parity + truth table
@@ -100,26 +100,34 @@ browser are enough.
 ## Run it
 
 ```bash
-# 1. the demo UI
+# 1. the 64 MB demo fixture (kept out of git to keep the repo under
+#    GitHub's file-size limit — the scripts below compute and compare
+#    hashes at runtime, so a freshly generated fixture works)
+npm run fixture
+
+# 2. the demo UI
 npm run dev            # → http://127.0.0.1:5173
 
-# 2. full dry-run (chunk → seal → manifest → verify → tamper)
+# 3. full dry-run (chunk → seal → manifest → verify → tamper)
 npm run e2e
 
-# 3. browser ↔ CLI chunker parity + comparator truth table
+# 4. browser ↔ CLI chunker parity + comparator truth table
 npm run parity
 
-# 4. headless test of the real UI module
+# 5. headless test of the real UI module
 npm run ui
 
 # everything
 npm run check
 
-# regenerate the fixture only if it is missing (bytes/hashes will differ)
+# regenerate the fixture any time (or only if it is missing)
 npm run fixture
+# npm run fixture -- --force              # force overwrite
 ```
 
-Expected dry-run output on the 64 MB fixture:
+Expected dry-run output on the 64 MB fixture (`npm run fixture` generates the
+bytes, so the hashes on your machine will differ from the ones captured in
+`EVIDENCE.md` for the original fixture — the structure is identical):
 
 ```
 root sha256    : f3e87b03e2a5c4c50589cbaf514b47ed7fd195fa2c54e83221587e2740862093
